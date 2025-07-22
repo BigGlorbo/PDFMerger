@@ -29,19 +29,15 @@ class Model:
     def remove_pdf(self, pdf_object: PdfPart):
         try:
             self.pdf_list.remove(pdf_object)
-            # self.trigger_event("pdf_removed", {'name': pdf_object.id})
         except ValueError:
-            # self.trigger_event("pdf_removed", {'name': "None"})
             pass
 
     def clear_pdf_list(self):
         self.pdf_list.clear()
-        # self.trigger_event("pdf_list_cleared")
 
 
     def merge_pdfs(self, filepath: str=None):
         if len(self.pdf_list) == 0:
-            # self.trigger_event("pdf_merged", {'count': 0})
             pass
 
         if filepath is None:
@@ -49,7 +45,6 @@ class Model:
 
         count = self.merger.merge_pdfs(self.pdf_list).save(filepath)
         return count
-        #self.trigger_event("pdf_merged", {'count': count})
 
 
 
